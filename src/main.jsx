@@ -2,7 +2,7 @@ import React,{useEffect,useMemo,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
 
-const STATUSES=[['present','○ 출석'],['late','△ 지각'],['absent','X 결석'],['early_leave','조 조퇴']];
+const STATUSES=[['present','○ 출석'],['absent','X 결석']];
 const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function sundayOf(date){const d=new Date(date+'T00:00:00');d.setDate(d.getDate()-d.getDay());return fmt(d);}
 function addDays(date,n){const d=new Date(date+'T00:00:00');d.setDate(d.getDate()+n);return fmt(d);}
@@ -55,7 +55,7 @@ function App(){
       <input type="date" value={date} onChange={e=>setDate(sundayOf(e.target.value))}/>
       <button onClick={()=>setDate(addDays(date,7))}>다음 주일 ›</button></div>
       <h2>{label(date)}</h2>
-      <p className="summary">출석 {summary.present} · 지각 {summary.late} · 결석 {summary.absent} · 조퇴 {summary.early_leave}</p>
+      <p className="summary">출석 {summary.present} · 결석 {summary.absent}</p>
       {data.children.map(c=>{const a=attMap[c.id+'_'+date]||{};return <article className="card" key={c.id}>
         <div><strong>{c.name}</strong> <span>{c.class_name}</span>{c.birthday&&<span> · 생일 {c.birthday.slice(5).replace('-','월 ')}일</span>}</div>
         <div className="statuses">{STATUSES.map(([k,v])=><button key={k} className={a.status===k?'on':''} onClick={()=>mutate('saveAttendance',{child_id:c.id,date,status:a.status===k?null:k,memo:a.memo||''})}>{v}</button>)}</div>
