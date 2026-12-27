@@ -55,7 +55,7 @@ function App(){
       <input type="date" value={date} onChange={e=>setDate(sundayOf(e.target.value))}/>
       <button onClick={()=>setDate(addDays(date,7))}>다음 주일 ›</button></div>
       <h2>{label(date)}</h2>
-      <p className="summary">출석 {summary.present} · 결석 {summary.absent}</p>
+      <p className="summary">이번 주 총 {data.children.length}명 중 출석 {summary.present}명 · 결석 {summary.absent}명 · 미체크 {data.children.length-summary.present-summary.absent}명</p>
       {data.children.map(c=>{const a=attMap[c.id+'_'+date]||{};return <article className="card" key={c.id}>
         <div><strong>{c.name}</strong> <span>{c.class_name}</span>{c.birthday&&<span> · 생일 {c.birthday.slice(5).replace('-','월 ')}일</span>}</div>
         <div className="statuses">{STATUSES.map(([k,v])=><button key={k} className={a.status===k?'on':''} onClick={()=>mutate('saveAttendance',{child_id:c.id,date,status:a.status===k?null:k,memo:a.memo||''})}>{v}</button>)}</div>
