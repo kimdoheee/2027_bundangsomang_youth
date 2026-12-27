@@ -1,0 +1,10 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;background:#f6f3ec;color:#222}
+main{max-width:900px;margin:auto;padding:20px}header h1{margin-bottom:4px}nav{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+button{border:1px solid #0f766e;background:#fff;color:#0f766e;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:15px}
+button.on{background:#0f766e;color:#fff}button.danger{border-color:#c0392b;color:#c0392b}
+input,select{padding:10px;border:1px solid #ccc;border-radius:10px;font-size:15px;background:#fff;width:100%}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0001}
+.row{display:flex;gap:8px;align-items:center}.row input{width:auto}
+.statuses{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.summary{background:#e6f4f1;padding:10px 14px;border-radius:12px}
+.form{display:grid;gap:8px}.gate{max-width:420px;margin-top:15vh;display:grid;gap:12px;text-align:center}
+label{display:grid;gap:4px;font-size:14px;color:#555}

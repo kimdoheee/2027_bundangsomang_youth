@@ -1,0 +1,540 @@
+{
+  "children": [
+    {
+      "name": "이름",
+      "class_name": "반 / 학년",
+      "birthday": null,
+      "memo": "메모"
+    },
+    {
+      "name": "임윤아",
+      "class_name": "2학년",
+      "birthday": null,
+      "memo": "2026년 담당: 김도희 선생님 소그룹"
+    },
+    {
+      "name": "김다혜",
+      "class_name": "3학년",
+      "birthday": null,
+      "memo": "2026년 담당: 김민희 선생님 소그룹"
+    },
+    {
+      "name": "최유진",
+      "class_name": "3학년",
+      "birthday": null,
+      "memo": "2026년 담당: 김민희 선생님 소그룹"
+    },
+    {
+      "name": "김예린",
+      "class_name": "3학년",
+      "birthday": null,
+      "memo": "2026년 담당: 김민희 선생님 소그룹"
+    },
+    {
+      "name": "이연서",
+      "class_name": "3학년",
+      "birthday": null,
+      "memo": "2026년 담당: 김민희 선생님 소그룹"
+    },
+    {
+      "name": "김이현",
+      "class_name": "3학년",
+      "birthday": null,
+      "memo": "2026년 담당: 하석곤 선생님 소그룹"
+    },
+    {
+      "name": "이하은",
+      "class_name": "3학년",
+      "birthday": null,
+      "memo": "2026년 담당: 하석곤 선생님 소그룹"
+    },
+    {
+      "name": "송재인",
+      "class_name": "3학년",
+      "birthday": null,
+      "memo": "2026년 담당: 하석곤 선생님 소그룹"
+    },
+    {
+      "name": "김주호",
+      "class_name": "3학년",
+      "birthday": null,
+      "memo": "2026년 담당: 홍성오 선생님 소그룹"
+    },
+    {
+      "name": "김규현",
+      "class_name": "3학년",
+      "birthday": null,
+      "memo": "2026년 담당: 홍성오 선생님 소그룹"
+    }
+  ],
+  "plans": [
+    {
+      "date": "2027-01-03",
+      "season": "신년주일",
+      "topic": "하나님이 온 세상을 만드셨어요 (창 1:1-5)",
+      "activity": "신입생 환영",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-01-10",
+      "season": "",
+      "topic": "노아가 하나님의 말씀대로 했어요 (창 6:13-14, 17-22)",
+      "activity": "1월 생일자 축하",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-01-17",
+      "season": "",
+      "topic": "하나님이 노아와 약속하셨어요 (창 9:8-19)",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-01-24",
+      "season": "",
+      "topic": "별과 같은 자손을 약속하셨어요 (창 15:1-7)",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-01-31",
+      "season": "",
+      "topic": "이삭이 태어났어요 (창 21:1-7)",
+      "activity": "2월 생일자 축하",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-02-07",
+      "season": "",
+      "topic": "물이 포도주가 되었어요 (요 2:6-11)",
+      "activity": "겨울수련회 (예정)",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-02-14",
+      "season": "",
+      "topic": "오랫동안 아픈 사람을 고쳐 주셨어요 (요 5:5-9)",
+      "activity": "설연휴 · 겨울수련회 · 4복음서 통독 (날짜 확인)",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-02-21",
+      "season": "사순절 1",
+      "topic": "적은 음식으로 많은 사람을 먹이셨어요 (요 6:9-13)",
+      "activity": "특별 새벽 예배 (가정) · 사순절 말씀 컬러링 책 시작",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-02-28",
+      "season": "사순절 2",
+      "topic": "예수님은 세상의 빛이에요 (요 9:1-7)",
+      "activity": "3월 생일자 축하",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-03-07",
+      "season": "사순절 3",
+      "topic": "예수님은 선한 목자예요 (요 10:11-16)",
+      "activity": "1학기 해빗(HABIT) 개강",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-03-14",
+      "season": "사순절 4",
+      "topic": "예수님은 나사로를 살리셨어요 (요 11:38-44)",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-03-21",
+      "season": "사순절 5",
+      "topic": "제자들의 발을 씻기셨어요 (요 13:3-5, 12-15)",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-03-28",
+      "season": "종려주일 / 고난주간",
+      "topic": "예수님이 성령님을 보내셨어요 (요 16:7-11, 13)",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-04-04",
+      "season": "부활주일",
+      "topic": "부활주일 연합예배",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-04-11",
+      "season": "",
+      "topic": "하나님이 준비해 주세요 (창 22:7-14)",
+      "activity": "4월 생일자 축하",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-04-18",
+      "season": "",
+      "topic": "하나님의 선물을 소중히 여겨요 (창 25:29-34)",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-04-25",
+      "season": "",
+      "topic": "하나님이 우리를 찾아오세요 (창 28:10-15)",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-05-02",
+      "season": "어린이주일",
+      "topic": "함께 기뻐했어요 (창 33:4-11)",
+      "activity": "5월 생일자 축하",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-05-09",
+      "season": "어버이주일",
+      "topic": "꿈꾸는 자가 오는구나 (창 37:18-24)",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-05-16",
+      "season": "스승의주일",
+      "topic": "이집트의 총리가 되었어요 (창 41:37-43)",
+      "activity": "달란트 잔치",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-05-23",
+      "season": "성령강림절",
+      "topic": "하나님이 하신 일이에요 (창 45:4-8)",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-05-30",
+      "season": "",
+      "topic": "특별한 축복 (창 49:22-26)",
+      "activity": "1학기 해빗(HABIT) 종강",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-06-06",
+      "season": "",
+      "topic": "하나님이 자라게 하세요 (고전 3:4-9)",
+      "activity": "6월 생일자 축하",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-06-13",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-06-20",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-06-27",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-07-04",
+      "season": "",
+      "topic": "",
+      "activity": "7월 생일자 축하 (예정)",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-07-11",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-07-18",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-07-25",
+      "season": "",
+      "topic": "",
+      "activity": "여름수련회 기간 확인 (7월 말~8월 초 예정)",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-08-01",
+      "season": "",
+      "topic": "",
+      "activity": "8월 생일자 축하 (예정) · 4복음서 통독 (여름방학)",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-08-08",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-08-15",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-08-22",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-08-29",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-09-05",
+      "season": "",
+      "topic": "",
+      "activity": "9월 생일자 축하 (예정) · 2학기 해빗(HABIT) 개강 (9월 10주)",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-09-12",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-09-19",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-09-26",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-10-03",
+      "season": "",
+      "topic": "",
+      "activity": "10월 생일자 축하 (예정)",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-10-10",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-10-17",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-10-24",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-10-31",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-11-07",
+      "season": "",
+      "topic": "",
+      "activity": "11월 생일자 축하 (예정) · 친구 초청 잔치 확인 (8월 혹은 11월 중 1회)",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-11-14",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-11-21",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-11-28",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-12-05",
+      "season": "",
+      "topic": "",
+      "activity": "12월 생일자 축하 (예정) · 대림절 말씀 엽서 활동",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-12-12",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-12-19",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    },
+    {
+      "date": "2027-12-26",
+      "season": "",
+      "topic": "",
+      "activity": "",
+      "teacher": "",
+      "supplies": "",
+      "memo": ""
+    }
+  ]
+}
