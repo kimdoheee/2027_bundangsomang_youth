@@ -8,3 +8,5 @@ input,select{padding:10px;border:1px solid #ccc;border-radius:10px;font-size:15p
 .statuses{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.summary{background:#e6f4f1;padding:10px 14px;border-radius:12px}
 .form{display:grid;gap:8px}.gate{max-width:420px;margin-top:15vh;display:grid;gap:12px;text-align:center}
 label{display:grid;gap:4px;font-size:14px;color:#555}
+
+button.saving{background:#f59e0b;border-color:#f59e0b;color:#fff}button.saved{background:#0f766e;border-color:#0f766e;color:#fff}

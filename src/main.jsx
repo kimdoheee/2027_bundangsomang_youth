@@ -74,7 +74,7 @@ function App(){
       <h2>아이 추가</h2>
       <div className="form">
         <input placeholder="이름" value={childForm.name} onChange={e=>setChildForm({...childForm,name:e.target.value})}/>
-        <input placeholder="반 / 학년" value={childForm.class_name} onChange={e=>setChildForm({...childForm,class_name:e.target.value})}/>
+        <label>학년 <select value={childForm.class_name} onChange={e=>setChildForm({...childForm,class_name:e.target.value})}><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></label>
         <label>생일 <input type="date" value={childForm.birthday} onChange={e=>setChildForm({...childForm,birthday:e.target.value})}/></label>
         <input placeholder="메모" value={childForm.memo} onChange={e=>setChildForm({...childForm,memo:e.target.value})}/>
         <button onClick={async()=>{if(!childForm.name)return alert('이름을 입력해 주세요.');if(await mutate('saveChild',childForm))setChildForm({name:'',class_name:'',birthday:'',memo:''});}}>추가</button>
@@ -85,18 +85,20 @@ function App(){
 }
 function PlanCard({p,save}){
   const [v,setV]=useState(p); useEffect(()=>setV(p),[p]);
+  const [state,setState]=useState('');
   const f=(k,label)=><label>{label}<input value={v[k]||''} onChange={e=>setV({...v,[k]:e.target.value})}/></label>;
   return <article className="card"><h3>{label(p.date)}</h3><div className="form">
-    {f('season','절기')}{f('topic','예배 주제 / 말씀')}{f('activity','활동 / 행사')}{f('teacher','담당')}{f('supplies','준비물')}{f('memo','메모')}
-    <button onClick={()=>save(v)}>저장</button></div></article>;
+    {f('topic','예배 주제 / 말씀')}{f('activity','활동 / 행사')}{f('teacher','담당')}{f('supplies','준비물')}{f('memo','메모')}
+    <button className={state} onClick={async()=>{setState('saving');const ok=await save(v);setState(ok?'saved':'');if(ok)setTimeout(()=>setState(''),2000);}}>{state==='saving'?'저장 중…':state==='saved'?'저장됐어요 ✓':'저장'}</button></div></article>;
 }
 function ChildCard({c,save,del}){
   const [v,setV]=useState({...c,birthday:c.birthday||''}); useEffect(()=>setV({...c,birthday:c.birthday||''}),[c]);
+  const [state,setState]=useState('');
   return <article className="card"><div className="form">
     <input value={v.name} onChange={e=>setV({...v,name:e.target.value})}/>
-    <input value={v.class_name||''} placeholder="반 / 학년" onChange={e=>setV({...v,class_name:e.target.value})}/>
+    <label>학년 <select value={v.class_name||''} onChange={e=>setV({...v,class_name:e.target.value})}><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option>{v.class_name&&!['1학년','2학년','3학년'].includes(v.class_name)&&<option>{v.class_name}</option>}</select></label>
     <label>생일 <input type="date" value={v.birthday||''} onChange={e=>setV({...v,birthday:e.target.value})}/></label>
     <input value={v.memo||''} placeholder="메모" onChange={e=>setV({...v,memo:e.target.value})}/>
-    <button onClick={()=>save(v)}>저장</button><button className="danger" onClick={del}>삭제</button></div></article>;
+    <button className={state} onClick={async()=>{setState('saving');const ok=await save(v);setState(ok?'saved':'');if(ok)setTimeout(()=>setState(''),2000);}}>{state==='saving'?'저장 중…':state==='saved'?'저장됐어요 ✓':'저장'}</button><button className="danger" onClick={del}>삭제</button></div></article>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
