@@ -10,3 +10,5 @@ input,select{padding:10px;border:1px solid #ccc;border-radius:10px;font-size:15p
 label{display:grid;gap:4px;font-size:14px;color:#555}
 
 button.saving{background:#f59e0b;border-color:#f59e0b;color:#fff}button.saved{background:#0f766e;border-color:#0f766e;color:#fff}
+
+button.on.present{background:#0f766e;border-color:#0f766e;color:#fff}button.on.absent{background:#c0392b;border-color:#c0392b;color:#fff}
