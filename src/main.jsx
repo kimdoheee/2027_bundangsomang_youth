@@ -68,7 +68,7 @@ function App(){
       {gradeChildren.map(c=>{const a=attMap[c.id+'_'+date]||{};return <article className="card" key={c.id}>
         <div><strong>{c.name}</strong> <span>{c.class_name}</span>{c.birthday&&<span> · 생일 {c.birthday.slice(5).replace('-','월 ')}일</span>}</div>
         <div className="statuses">{STATUSES.map(([k,v])=><button key={k} className={a.status===k?'on '+k:k} onClick={()=>mutate('saveAttendance',{child_id:c.id,date,status:a.status===k?null:k,memo:a.memo||''})}>{v}</button>)}</div>
-        <input placeholder="메모" defaultValue={a.memo||''} onBlur={e=>e.target.value!==(a.memo||'')&&mutate('saveAttendance',{child_id:c.id,date,status:a.status||null,memo:e.target.value})}/>
+        <input key={c.id+date} placeholder="메모" defaultValue={a.memo||''} onBlur={e=>e.target.value!==(a.memo||'')&&mutate('saveAttendance',{child_id:c.id,date,status:a.status||null,memo:e.target.value})}/>
       </article>;})}
     </section>}
 
