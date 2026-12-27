@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import './style.css';
 
 const STATUSES=[['present','○ 출석'],['late','△ 지각'],['absent','X 결석'],['early_leave','조 조퇴']];
-const fmt=d=>d.toISOString().slice(0,10);
+const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function sundayOf(date){const d=new Date(date+'T00:00:00');d.setDate(d.getDate()-d.getDay());return fmt(d);}
 function addDays(date,n){const d=new Date(date+'T00:00:00');d.setDate(d.getDate()+n);return fmt(d);}
 function label(date){const d=new Date(date+'T00:00:00');return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 일요일`;}
