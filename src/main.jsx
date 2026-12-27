@@ -31,9 +31,14 @@ function App(){
   }
   useEffect(()=>{load();},[]);
   async function mutate(action,payload){
+    if(action==='saveAttendance'){
+      setData(d=>{if(!d)return d;const rest=d.attendance.filter(a=>!(a.child_id===payload.child_id&&a.date===payload.date));
+        return {...d,attendance:payload.status||payload.memo?[...rest,{child_id:payload.child_id,date:payload.date,status:payload.status,memo:payload.memo}]:rest};});
+    }
     const r=await fetch('/api/mutate',{method:'POST',headers:{'Content-Type':'application/json','x-site-password':pw},body:JSON.stringify({action,payload})});
-    const j=await r.json(); if(!r.ok){alert(j.message||'저장하지 못했어요.');return false;}
-    await load(); return true;
+    const j=await r.json(); if(!r.ok){alert(j.message||'저장하지 못했어요.');await load();return false;}
+    if(action!=='saveAttendance') await load();
+    return true;
   }
   const attMap=useMemo(()=>{const m={};(data?.attendance||[]).forEach(a=>m[a.child_id+'_'+a.date]=a);return m;},[data]);
   const summary=useMemo(()=>{const s={present:0,late:0,absent:0,early_leave:0};(data?.children||[]).forEach(c=>{const a=attMap[c.id+'_'+date];if(a?.status)s[a.status]++;});return s;},[data,attMap,date]);
