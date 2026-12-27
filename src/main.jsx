@@ -97,8 +97,10 @@ function App(){
 }
 
 function BirthdayInput({value,onChange}){
-  const m=value?+value.slice(5,7):'', d=value?+value.slice(8,10):'';
-  const set=(mm,dd)=>onChange(mm&&dd?`2000-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`:'');
+  const [m,setM]=useState(value?+value.slice(5,7):'');
+  const [d,setD]=useState(value?+value.slice(8,10):'');
+  useEffect(()=>{setM(value?+value.slice(5,7):'');setD(value?+value.slice(8,10):'');},[value]);
+  const set=(mm,dd)=>{setM(mm);setD(dd);onChange(mm&&dd?`2000-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`:'');};
   return <span style={{display:'flex',gap:6}}><select value={m} onChange={e=>set(e.target.value,d)}><option value="">월</option>{Array.from({length:12},(_,i)=><option key={i+1} value={i+1}>{i+1}월</option>)}</select><select value={d} onChange={e=>set(m,e.target.value)}><option value="">일</option>{Array.from({length:31},(_,i)=><option key={i+1} value={i+1}>{i+1}일</option>)}</select></span>;
 }
 function PlanCard({p,save}){
