@@ -18,6 +18,7 @@ function App(){
   const [month,setMonth]=useState(()=>new Date().getMonth()+1);
   const [childForm,setChildForm]=useState({name:'',class_name:'1학년',birthday:'',memo:''});
   const [grade,setGrade]=useState('1학년');
+  const [showAdd,setShowAdd]=useState(false);
 
   async function load(password=pw){
     setMsg('불러오는 중…');
@@ -81,14 +82,15 @@ function App(){
 
     {tab==='children'&&<section>
       <nav>{['1학년','2학년','3학년'].map(g=><button key={g} className={grade===g?'on':''} onClick={()=>setGrade(g)}>{g}</button>)}</nav>
-      <h2>아이 추가</h2>
+      <button onClick={()=>setShowAdd(!showAdd)}>{showAdd?'닫기':'+ 아이 추가'}</button>
+      {showAdd&&<><h2>아이 추가</h2>
       <div className="form">
         <input placeholder="이름" value={childForm.name} onChange={e=>setChildForm({...childForm,name:e.target.value})}/>
         <label>학년 <select value={childForm.class_name} onChange={e=>setChildForm({...childForm,class_name:e.target.value})}><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></label>
         <label>생일 <input type="date" value={childForm.birthday} onChange={e=>setChildForm({...childForm,birthday:e.target.value})}/></label>
         <input placeholder="메모" value={childForm.memo} onChange={e=>setChildForm({...childForm,memo:e.target.value})}/>
-        <button onClick={async()=>{if(!childForm.name)return alert('이름을 입력해 주세요.');if(await mutate('saveChild',childForm))setChildForm({name:'',class_name:grade,birthday:'',memo:''});}}>추가</button>
-      </div>
+        <button onClick={async()=>{if(!childForm.name)return alert('이름을 입력해 주세요.');if(await mutate('saveChild',childForm)){setChildForm({name:'',class_name:grade,birthday:'',memo:''});setShowAdd(false);}}}>추가</button>
+      </div></>}
       {gradeChildren.map(c=><ChildCard key={c.id} c={c} save={v=>mutate('saveChild',v)} del={()=>confirm(c.name+' 명단에서 삭제할까요? 출석 기록도 함께 삭제돼요.')&&mutate('deleteChild',{id:c.id})}/>)}
     </section>}
   </main>;
