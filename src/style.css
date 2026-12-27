@@ -12,3 +12,6 @@ label{display:grid;gap:4px;font-size:14px;color:#555}
 button.saving{background:#f59e0b;border-color:#f59e0b;color:#fff}button.saved{background:#0f766e;border-color:#0f766e;color:#fff}
 
 button.on.present{background:#0f766e;border-color:#0f766e;color:#fff}button.on.absent{background:#c0392b;border-color:#c0392b;color:#fff}
+
+input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}
+.form,.card,label{min-width:0;max-width:100%}
