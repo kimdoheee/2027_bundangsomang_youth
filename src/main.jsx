@@ -42,10 +42,11 @@ function App(){
     }else if(action==='saveChild'&&payload.id){
       setData(d=>d?{...d,children:d.children.map(c=>c.id===payload.id?{...c,...payload}:c)}:d);
     }else if(action==='saveChild'){
-      setData(d=>d?{...d,children:[...d.children,{...payload,id:'temp-'+Date.now()}]}:d);
+      payload={...payload,id:crypto.randomUUID(),_new:true};setData(d=>d?{...d,children:[...d.children,payload]}:d);
     }else if(action==='deleteChild'){
       setData(d=>d?{...d,children:d.children.filter(c=>c.id!==payload.id)}:d);
     }
+    if(String(payload.id||'').startsWith('temp-'))return true;
     fetch('/api/mutate',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','x-site-password':pw},body:JSON.stringify({action,payload})})
       .then(async r=>{if(!r.ok){const j=await r.json().catch(()=>({}));alert(j.message||'저장하지 못했어요.');load();}})
       .catch(()=>{alert('저장하지 못했어요.');load();});
