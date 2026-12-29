@@ -38,9 +38,15 @@ function App(){
       setData(d=>{if(!d)return d;const rest=d.attendance.filter(a=>!(a.child_id===payload.child_id&&a.date===payload.date));
         return {...d,attendance:payload.status||payload.memo?[...rest,{child_id:payload.child_id,date:payload.date,status:payload.status,memo:payload.memo}]:rest};});
     }
+    if(action!=='saveAttendance'){
+      fetch('/api/mutate',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','x-site-password':pw},body:JSON.stringify({action,payload})});
+      sessionStorage.setItem('uiState',JSON.stringify({tab,date,month,grade}));
+      sessionStorage.setItem('scrollY',window.scrollY);
+      window.location.reload();
+      return true;
+    }
     const r=await fetch('/api/mutate',{method:'POST',headers:{'Content-Type':'application/json','x-site-password':pw},body:JSON.stringify({action,payload})});
     const j=await r.json(); if(!r.ok){alert(j.message||'저장하지 못했어요.');await load();return false;}
-    if(action!=='saveAttendance'){sessionStorage.setItem('uiState',JSON.stringify({tab,date,month,grade}));sessionStorage.setItem('scrollY',window.scrollY);window.location.reload();}
     return true;
   }
   const attMap=useMemo(()=>{const m={};(data?.attendance||[]).forEach(a=>m[a.child_id+'_'+a.date]=a);return m;},[data]);
