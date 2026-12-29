@@ -13,11 +13,12 @@ function App(){
   const [needPw,setNeedPw]=useState(false);
   const [data,setData]=useState(null);
   const [msg,setMsg]=useState('불러오는 중…');
-  const [tab,setTab]=useState('attendance');
-  const [date,setDate]=useState(()=>sundayOf(fmt(new Date())));
-  const [month,setMonth]=useState(()=>new Date().getMonth()+1);
+  const savedUi=JSON.parse(sessionStorage.getItem('uiState')||'{}');
+  const [tab,setTab]=useState(savedUi.tab||'attendance');
+  const [date,setDate]=useState(savedUi.date||(()=>sundayOf(fmt(new Date())))());
+  const [month,setMonth]=useState(savedUi.month||new Date().getMonth()+1);
   const [childForm,setChildForm]=useState({name:'',class_name:'1학년',birthday:'',memo:''});
-  const [grade,setGrade]=useState('1학년');
+  const [grade,setGrade]=useState(savedUi.grade||'1학년');
   const [showAdd,setShowAdd]=useState(false);
 
   async function load(password=pw){
@@ -31,15 +32,23 @@ function App(){
       localStorage.setItem('sitePassword',password);
     }catch{setMsg('서버에 연결할 수 없어요. Vercel에 배포한 뒤 열어 주세요.');}
   }
-  useEffect(()=>{load();},[]);
+  useEffect(()=>{load();const y=+sessionStorage.getItem('scrollY');if(y)setTimeout(()=>window.scrollTo(0,y),300);},[]);
   async function mutate(action,payload){
     if(action==='saveAttendance'){
       setData(d=>{if(!d)return d;const rest=d.attendance.filter(a=>!(a.child_id===payload.child_id&&a.date===payload.date));
         return {...d,attendance:payload.status||payload.memo?[...rest,{child_id:payload.child_id,date:payload.date,status:payload.status,memo:payload.memo}]:rest};});
+    }else if(action==='savePlan'){
+      setData(d=>d?{...d,plans:d.plans.map(p=>p.date===payload.date?{...p,...payload}:p)}:d);
+    }else if(action==='saveChild'&&payload.id){
+      setData(d=>d?{...d,children:d.children.map(c=>c.id===payload.id?{...c,...payload}:c)}:d);
+    }else if(action==='saveChild'){
+      setData(d=>d?{...d,children:[...d.children,{...payload,id:'temp-'+Date.now()}]}:d);
+    }else if(action==='deleteChild'){
+      setData(d=>d?{...d,children:d.children.filter(c=>c.id!==payload.id)}:d);
     }
-    const r=await fetch('/api/mutate',{method:'POST',headers:{'Content-Type':'application/json','x-site-password':pw},body:JSON.stringify({action,payload})});
-    const j=await r.json(); if(!r.ok){alert(j.message||'저장하지 못했어요.');await load();return false;}
-    if(action!=='saveAttendance') await load();
+    fetch('/api/mutate',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','x-site-password':pw},body:JSON.stringify({action,payload})})
+      .then(async r=>{if(!r.ok){const j=await r.json().catch(()=>({}));alert(j.message||'저장하지 못했어요.');load();}})
+      .catch(()=>{alert('저장하지 못했어요.');load();});
     return true;
   }
   const attMap=useMemo(()=>{const m={};(data?.attendance||[]).forEach(a=>m[a.child_id+'_'+a.date]=a);return m;},[data]);
@@ -89,7 +98,7 @@ function App(){
         <label>학년 <select value={childForm.class_name} onChange={e=>setChildForm({...childForm,class_name:e.target.value})}><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></label>
         <label>생일 <BirthdayInput value={childForm.birthday} onChange={v=>setChildForm({...childForm,birthday:v})}/></label>
         <input placeholder="메모" value={childForm.memo} onChange={e=>setChildForm({...childForm,memo:e.target.value})}/>
-        <button onClick={async()=>{if(!childForm.name)return alert('이름을 입력해 주세요.');if(await mutate('saveChild',childForm)){setChildForm({name:'',class_name:grade,birthday:'',memo:''});setShowAdd(false);}}}>추가</button>
+        <button onClick={async()=>{if(!childForm.name)return alert('이름을 입력해 주세요.');if(await mutate('saveChild',childForm)){setGrade(childForm.class_name||grade);setChildForm({name:'',class_name:grade,birthday:'',memo:''});setShowAdd(false);}}}>추가</button>
       </div></>}
       {gradeChildren.map(c=><ChildCard key={c.id} c={c} save={v=>mutate('saveChild',v)} del={()=>confirm(c.name+' 명단에서 삭제할까요? 출석 기록도 함께 삭제돼요.')&&mutate('deleteChild',{id:c.id})}/>)}
     </section>}
