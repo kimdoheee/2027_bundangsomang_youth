@@ -37,16 +37,18 @@ function App(){
     if(action==='saveAttendance'){
       setData(d=>{if(!d)return d;const rest=d.attendance.filter(a=>!(a.child_id===payload.child_id&&a.date===payload.date));
         return {...d,attendance:payload.status||payload.memo?[...rest,{child_id:payload.child_id,date:payload.date,status:payload.status,memo:payload.memo}]:rest};});
+    }else if(action==='savePlan'){
+      setData(d=>d?{...d,plans:d.plans.map(p=>p.date===payload.date?{...p,...payload}:p)}:d);
+    }else if(action==='saveChild'&&payload.id){
+      setData(d=>d?{...d,children:d.children.map(c=>c.id===payload.id?{...c,...payload}:c)}:d);
+    }else if(action==='saveChild'){
+      setData(d=>d?{...d,children:[...d.children,{...payload,id:'temp-'+Date.now()}]}:d);
+    }else if(action==='deleteChild'){
+      setData(d=>d?{...d,children:d.children.filter(c=>c.id!==payload.id)}:d);
     }
-    if(action!=='saveAttendance'){
-      fetch('/api/mutate',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','x-site-password':pw},body:JSON.stringify({action,payload})});
-      sessionStorage.setItem('uiState',JSON.stringify({tab,date,month,grade}));
-      sessionStorage.setItem('scrollY',window.scrollY);
-      window.location.reload();
-      return true;
-    }
-    const r=await fetch('/api/mutate',{method:'POST',headers:{'Content-Type':'application/json','x-site-password':pw},body:JSON.stringify({action,payload})});
-    const j=await r.json(); if(!r.ok){alert(j.message||'저장하지 못했어요.');await load();return false;}
+    fetch('/api/mutate',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','x-site-password':pw},body:JSON.stringify({action,payload})})
+      .then(async r=>{if(!r.ok){const j=await r.json().catch(()=>({}));alert(j.message||'저장하지 못했어요.');load();}})
+      .catch(()=>{alert('저장하지 못했어요.');load();});
     return true;
   }
   const attMap=useMemo(()=>{const m={};(data?.attendance||[]).forEach(a=>m[a.child_id+'_'+a.date]=a);return m;},[data]);
