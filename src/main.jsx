@@ -119,7 +119,7 @@ function PlanCard({p,save}){
   const [v,setV]=useState(p); useEffect(()=>setV(p),[p]);
   const [state,setState]=useState('');const [open,setOpen]=useState(false);
   const f=(k,label)=><label>{label}<input value={v[k]||''} onChange={e=>setV({...v,[k]:e.target.value})}/></label>;
-  return <article className="card"><button onClick={()=>setOpen(!open)} style={{width:'100%',textAlign:'left',fontWeight:700}}>{open?'▾':'▸'} {label(p.date)} {v.topic||''}</button>{open&&<div className="form">
+  return <article className="card"><button onClick={()=>setOpen(!open)} style={{width:'100%',textAlign:'left',fontWeight:700}}>{open?'▾':'▸'} <span style={{color:'#0f766e'}}>{label(p.date)}</span> <span style={{color:'#b45309'}}>{v.topic||''}</span></button>{open&&<div className="form">
     {f('topic','예배 주제 / 말씀')}{f('activity','활동 / 행사')}{f('memo','특이사항')}
     <button className={state} onClick={async()=>{setState('saving');const ok=await save(v);setState(ok?'saved':'');if(ok)setTimeout(()=>setState(''),2000);}}>{state==='saving'?'저장 중…':state==='saved'?'저장됐어요 ✓':'저장'}</button></div>}</article>;
 }
