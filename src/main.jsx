@@ -66,7 +66,7 @@ function App(){
   const birthdays=data.children.filter(c=>c.birthday && new Date(c.birthday+'T00:00:00').getMonth()+1===month);
 
   return <main>
-    <header><h1>2027년 유년부<br/>출석 및 연간계획</h1><p>예배하는 유년 공동체! 영생과 사랑!</p></header>
+    <header><h1>2027년 유년부 출석 및 연간계획</h1><p>예배하는 유년 공동체! 영생과 사랑!</p></header>
     <nav>{[['attendance','주일 출석'],['plan','연간 계획'],['children','아이 명단']].map(([k,v])=><button key={k} className={tab===k?'on':''} onClick={()=>setTab(k)}>{v}</button>)}</nav>
 
     {tab==='attendance'&&<section>
