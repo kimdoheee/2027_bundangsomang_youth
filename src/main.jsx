@@ -6,7 +6,7 @@ const STATUSES=[['present','○ 출석'],['absent','X 결석']];
 const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function sundayOf(date){const d=new Date(date+'T00:00:00');d.setDate(d.getDate()-d.getDay());return fmt(d);}
 function addDays(date,n){const d=new Date(date+'T00:00:00');d.setDate(d.getDate()+n);return fmt(d);}
-function label(date){const d=new Date(date+'T00:00:00');return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 일요일`;}
+function label(date){const d=new Date(date+'T00:00:00');return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 주일`;}
 
 function App(){
   const [pw,setPw]=useState(localStorage.getItem('sitePassword')||'');
@@ -17,7 +17,7 @@ function App(){
   const [tab,setTab]=useState(savedUi.tab||'attendance');
   const [date,setDate]=useState(savedUi.date||(()=>sundayOf(fmt(new Date())))());
   const [month,setMonth]=useState(savedUi.month||new Date().getMonth()+1);
-  const [childForm,setChildForm]=useState({name:'',class_name:'1학년',birthday:'',memo:''});
+  const [childForm,setChildForm]=useState({name:'',class_name:'1학년',birthday:'',school:'',parent_contact:'',memo:''});
   const [grade,setGrade]=useState(savedUi.grade||'1학년');
   const [showAdd,setShowAdd]=useState(false);
 
@@ -66,7 +66,7 @@ function App(){
   const birthdays=data.children.filter(c=>c.birthday && new Date(c.birthday+'T00:00:00').getMonth()+1===month);
 
   return <main>
-    <header><h1>2027년 유년부 출석 및 연간 계획</h1><p>선생님들이 같은 링크에서 같이 수정하고, 저장하면 모두에게 바로 보여요.</p></header>
+    <header><h1>2027년 유년부 출석 및 연간 계획</h1><p>예배하는 유년 공동체! 영생과 사랑!</p></header>
     <nav>{[['attendance','주일 출석'],['plan','연간 계획'],['children','아이 명단']].map(([k,v])=><button key={k} className={tab===k?'on':''} onClick={()=>setTab(k)}>{v}</button>)}</nav>
 
     {tab==='attendance'&&<section>
@@ -98,8 +98,10 @@ function App(){
         <input placeholder="이름" value={childForm.name} onChange={e=>setChildForm({...childForm,name:e.target.value})}/>
         <label>학년 <select value={childForm.class_name} onChange={e=>setChildForm({...childForm,class_name:e.target.value})}><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></label>
         <label>생일 <BirthdayInput value={childForm.birthday} onChange={v=>setChildForm({...childForm,birthday:v})}/></label>
+        <input placeholder="학교" value={childForm.school} onChange={e=>setChildForm({...childForm,school:e.target.value})}/>
+        <input placeholder="비상연락망" value={childForm.parent_contact} onChange={e=>setChildForm({...childForm,parent_contact:e.target.value})}/>
         <input placeholder="메모" value={childForm.memo} onChange={e=>setChildForm({...childForm,memo:e.target.value})}/>
-        <button onClick={async()=>{if(!childForm.name)return alert('이름을 입력해 주세요.');if(await mutate('saveChild',childForm)){setGrade(childForm.class_name||grade);setChildForm({name:'',class_name:grade,birthday:'',memo:''});setShowAdd(false);alert('저장되었습니다');}}}>추가</button>
+        <button onClick={async()=>{if(!childForm.name)return alert('이름을 입력해 주세요.');if(await mutate('saveChild',childForm)){setGrade(childForm.class_name||grade);setChildForm({name:'',class_name:grade,birthday:'',school:'',parent_contact:'',memo:''});setShowAdd(false);alert('저장되었습니다');}}}>추가</button>
       </div></>}
       {gradeChildren.map(c=><ChildCard key={c.id} c={c} save={v=>mutate('saveChild',v)} del={()=>confirm(c.name+' 명단에서 삭제할까요? 출석 기록도 함께 삭제돼요.')&&mutate('deleteChild',{id:c.id})}/>)}
     </section>}
@@ -128,6 +130,8 @@ function ChildCard({c,save,del}){
     <input value={v.name} onChange={e=>setV({...v,name:e.target.value})}/>
     <label>학년 <select value={v.class_name||''} onChange={e=>setV({...v,class_name:e.target.value})}><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option>{v.class_name&&!['1학년','2학년','3학년'].includes(v.class_name)&&<option>{v.class_name}</option>}</select></label>
     <label>생일 <BirthdayInput value={v.birthday||''} onChange={val=>setV({...v,birthday:val})}/></label>
+    <input value={v.school||''} placeholder="학교" onChange={e=>setV({...v,school:e.target.value})}/>
+    <input value={v.parent_contact||''} placeholder="비상연락망" onChange={e=>setV({...v,parent_contact:e.target.value})}/>
     <input value={v.memo||''} placeholder="메모" onChange={e=>setV({...v,memo:e.target.value})}/>
     <button className={state} onClick={async()=>{setState('saving');const ok=await save(v);setState(ok?'saved':'');if(ok)setTimeout(()=>setState(''),2000);}}>{state==='saving'?'저장 중…':state==='saved'?'저장됐어요 ✓':'저장'}</button><button className="danger" onClick={del}>삭제</button></div></article>;
 }
