@@ -125,14 +125,14 @@ function PlanCard({p,save}){
 }
 function ChildCard({c,save,del}){
   const [v,setV]=useState({...c,birthday:c.birthday||''}); useEffect(()=>setV({...c,birthday:c.birthday||''}),[c]);
-  const [state,setState]=useState('');
-  return <article className="card"><div className="form">
+  const [state,setState]=useState('');const [open,setOpen]=useState(false);
+  return <article className="card"><button onClick={()=>setOpen(!open)} style={{width:'100%',textAlign:'left',fontWeight:700}}>{open?'▾':'▸'} {v.name} {v.class_name}</button>{open&&<div className="form">
     <input value={v.name} onChange={e=>setV({...v,name:e.target.value})}/>
     <label>학년 <select value={v.class_name||''} onChange={e=>setV({...v,class_name:e.target.value})}><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option>{v.class_name&&!['1학년','2학년','3학년'].includes(v.class_name)&&<option>{v.class_name}</option>}</select></label>
     <label>생일 <BirthdayInput value={v.birthday||''} onChange={val=>setV({...v,birthday:val})}/></label>
     <input value={v.school||''} placeholder="학교" onChange={e=>setV({...v,school:e.target.value})}/>
     <input value={v.parent_contact||''} placeholder="비상연락망" onChange={e=>setV({...v,parent_contact:e.target.value})}/>
     <input value={v.memo||''} placeholder="메모" onChange={e=>setV({...v,memo:e.target.value})}/>
-    <button className={state} onClick={async()=>{setState('saving');const ok=await save(v);setState(ok?'saved':'');if(ok)setTimeout(()=>setState(''),2000);}}>{state==='saving'?'저장 중…':state==='saved'?'저장됐어요 ✓':'저장'}</button><button className="danger" onClick={del}>삭제</button></div></article>;
+    <button className={state} onClick={async()=>{setState('saving');const ok=await save(v);setState(ok?'saved':'');if(ok)setTimeout(()=>setState(''),2000);}}>{state==='saving'?'저장 중…':state==='saved'?'저장됐어요 ✓':'저장'}</button><button className="danger" onClick={del}>삭제</button></div>}</article>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
