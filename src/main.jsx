@@ -55,10 +55,10 @@ function App(){
   const attMap=useMemo(()=>{const m={};(data?.attendance||[]).forEach(a=>m[a.child_id+'_'+a.date]=a);return m;},[data]);
   const summary=useMemo(()=>{const s={present:0,late:0,absent:0,early_leave:0};(data?.children||[]).forEach(c=>{const a=attMap[c.id+'_'+date];if(a?.status)s[a.status]++;});return s;},[data,attMap,date]);
 
-  if(needPw) return <main className="gate"><h1>2027년 유년부 출석 및 연간 계획</h1><p>{msg}</p>
+  if(needPw) return <main className="gate"><h1>2027년 유년부<br/>출석 및 연간계획</h1><p>{msg}</p>
     <input type="password" value={pw} onChange={e=>setPw(e.target.value)} placeholder="비밀번호" onKeyDown={e=>e.key==='Enter'&&load()}/>
     <button onClick={()=>load()}>들어가기</button></main>;
-  if(!data) return <main className="gate"><h1>2027년 유년부 출석 및 연간 계획</h1><p>{msg}</p></main>;
+  if(!data) return <main className="gate"><h1>2027년 유년부<br/>출석 및 연간계획</h1><p>{msg}</p></main>;
 
   const plans=data.plans.filter(p=>new Date(p.date+'T00:00:00').getMonth()+1===month);
   const gradeChildren=data.children.filter(c=>c.class_name===grade);
@@ -66,7 +66,7 @@ function App(){
   const birthdays=data.children.filter(c=>c.birthday && new Date(c.birthday+'T00:00:00').getMonth()+1===month);
 
   return <main>
-    <header><h1>2027년 유년부 출석 및 연간 계획</h1><p>예배하는 유년 공동체! 영생과 사랑!</p></header>
+    <header><h1>2027년 유년부<br/>출석 및 연간계획</h1><p>예배하는 유년 공동체! 영생과 사랑!</p></header>
     <nav>{[['attendance','주일 출석'],['plan','연간 계획'],['children','아이 명단']].map(([k,v])=><button key={k} className={tab===k?'on':''} onClick={()=>setTab(k)}>{v}</button>)}</nav>
 
     {tab==='attendance'&&<section>
