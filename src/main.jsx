@@ -98,7 +98,7 @@ function App(){
         <input placeholder="이름" value={childForm.name} onChange={e=>setChildForm({...childForm,name:e.target.value})}/>
         <label>학년 <select value={childForm.class_name} onChange={e=>setChildForm({...childForm,class_name:e.target.value})}><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></label>
         <label>생일 <BirthdayInput value={childForm.birthday} onChange={v=>setChildForm({...childForm,birthday:v})}/></label>
-        <input placeholder="학교" value={childForm.school} onChange={e=>setChildForm({...childForm,school:e.target.value})}/>
+        <label>학교 <input placeholder="학교" value={childForm.school} onChange={e=>setChildForm({...childForm,school:e.target.value})}/></label>
         <label>부 연락처 <input placeholder="부 연락처" value={childForm.father_contact} onChange={e=>setChildForm({...childForm,father_contact:e.target.value})}/></label>
         <label>모 연락처 <input placeholder="모 연락처" value={childForm.mother_contact} onChange={e=>setChildForm({...childForm,mother_contact:e.target.value})}/></label>
         <input placeholder="메모" value={childForm.memo} onChange={e=>setChildForm({...childForm,memo:e.target.value})}/>
@@ -131,7 +131,7 @@ function ChildCard({c,save,del}){
     <input value={v.name} onChange={e=>setV({...v,name:e.target.value})}/>
     <label>학년 <select value={v.class_name||''} onChange={e=>setV({...v,class_name:e.target.value})}><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option>{v.class_name&&!['1학년','2학년','3학년'].includes(v.class_name)&&<option>{v.class_name}</option>}</select></label>
     <label>생일 <BirthdayInput value={v.birthday||''} onChange={val=>setV({...v,birthday:val})}/></label>
-    <input value={v.school||''} placeholder="학교" onChange={e=>setV({...v,school:e.target.value})}/>
+    <label>학교 <input value={v.school||''} placeholder="학교" onChange={e=>setV({...v,school:e.target.value})}/></label>
     <label>부 연락처 <input value={v.father_contact||''} placeholder="부 연락처" onChange={e=>setV({...v,father_contact:e.target.value})}/></label>
     <label>모 연락처 <input value={v.mother_contact||''} placeholder="모 연락처" onChange={e=>setV({...v,mother_contact:e.target.value})}/></label>
     <input value={v.memo||''} placeholder="메모" onChange={e=>setV({...v,memo:e.target.value})}/>
